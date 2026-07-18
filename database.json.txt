@@ -1,0 +1,128 @@
+{
+  "trending_sci_fi": [
+    {
+      "id": "blurred",
+      "title": "Blurred",
+      "author": "Hoyy",
+      "img": "Blurred.png",
+      "genre": "Sci-Fi • Space Opera",
+      "rating": "4.8",
+      "year": "2026",
+      "pages": "412 Pages",
+      "price": 120,
+      "badge": "#1 BEST",
+      "downloadUrl": "",
+      "fileName": "",
+      "desc": "In a quiet cosmic harbor, a brilliant cybernetic engineer unlocks an encoded mathematical formula that threatens to collapse gravity itself. As the physical bounds of space warp around her, she must race to reconstruct the architecture before her universe dissolves into nothingness."
+    },
+    {
+      "id": "life-eater-1",
+      "title": "Life Eater",
+      "author": "by Hoyy",
+      "img": "LIFE_EATER_YEAR_ONE.png",
+      "genre": "horror • Noir",
+      "rating": "4.9",
+      "year": "2025",
+      "pages": "328 Pages",
+      "price": 0,
+      "badge": "PDF + EPUB",
+      "downloadUrl": "LIFE_EATER_YEAR_TWO_20260427_102000_0000.pdf",
+      "fileName": "LIFE_EATER_YEAR_TWO_20260427_102000_0000.pdf",
+      "desc": "In a rain-slicked neon metropolis governed by AI dynasties, a series of short gritty novels outline a cybernetic detective's quest to isolate a rogue ghost code before it claims the city."
+    },
+    {
+      "id": "life-eater-2",
+      "title": "Life eater 2",
+      "author": "by hoyy",
+      "img": "LIFE_EATER_2.png",
+      "genre": "Sci-Fi ● Horror",
+      "rating": "4.9",
+      "year": "2026",
+      "pages": "520 Pages",
+      "price": 1.99,
+      "badge": "series",
+      "downloadUrl": "",
+      "fileName": "",
+      "desc": "An expeditionary research crew lands on a decommissioned terraforming vessel near Kepler-186f. They are forced to spark up the old fusion core to survive, discovering why the initial crew vanished."
+    },
+    {
+      "id": "life-eater-3",
+      "title": "Life Eater 3",
+      "author": "by hoyy",
+      "img": "LIFE_EATER_3.png",
+      "genre": "Sci-fi ● Horror",
+      "rating": "4.3",
+      "year": "2025",
+      "pages": "380 Pages",
+      "price": 6.99,
+      "badge": "PDF + EPUB",
+      "downloadUrl": "",
+      "fileName": "",
+      "desc": "In a world returned to horses and solar steam power following a tech crash, a nomadic cartographer agrees to safely convey an orphan harboring data cores across the scorched badlands."
+    }
+  ],
+  "thrillers": [
+    {
+      "id": "life-eater-thriller",
+      "title": "Life Eater",
+      "author": "by Hoyy",
+      "img": "LIFE_EATER_YEAR_ONE.png",
+      "genre": "horror • Noir",
+      "rating": "4.9",
+      "year": "2025",
+      "pages": "328 Pages",
+      "price": 0,
+      "badge": "PDF + EPUB",
+      "downloadUrl": "LIFE_EATER_YEAR_TWO_20260427_102000_0000.pdf",
+      "fileName": "LIFE_EATER_YEAR_TWO_20260427_102000_0000.pdf",
+      "desc": "In a rain-slicked neon metropolis governed by AI dynasties, a series of short gritty novels outline a cybernetic detective's quest to isolate a rogue ghost code before it claims the city."
+    },
+    {
+      "id": "ghost-protocol",
+      "title": "GHOST PROTOCOL",
+      "author": "Marcus Thorne",
+      "img": "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&q=80&w=800",
+      "genre": "Espionage",
+      "rating": "4.6",
+      "year": "2025",
+      "pages": "395 Pages",
+      "price": 8.49,
+      "badge": "PDF + EPUB",
+      "downloadUrl": "",
+      "fileName": "",
+      "desc": "When a dark ops physical security analyst is disavowed by the state, they must break into the highly secured central vault they originally designed to steal back the microchips that prove their loyalty."
+    },
+    {
+      "id": "neon-rain",
+      "title": "NEON RAIN",
+      "author": "Sora Takahashi",
+      "img": "https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&q=80&w=800",
+      "genre": "Cyberpunk • Noir",
+      "rating": "4.5",
+      "year": "2025",
+      "pages": "328 Pages",
+      "price": 7.99,
+      "badge": "PDF + EPUB",
+      "downloadUrl": "",
+      "fileName": "",
+      "desc": "In a rain-slicked neon metropolis governed by AI dynasties, a series of short gritty novels outline a cybernetic detective's quest to isolate a rogue ghost code before it claims the city."
+    }
+  ],
+  "freebooks": [
+    {
+      "id": "life-eater-free",
+      "title": "Life Eater",
+      "author": "by Hoyy",
+      "img": "LIFE_EATER_YEAR_ONE.png",
+      "genre": "horror • Noir",
+      "rating": "4.9",
+      "year": "2025",
+      "pages": "329 Pages",
+      "price": 0,
+      "badge": "PDF + EPUB",
+      "downloadUrl": "LIFE_EATER_YEAR_TWO_20260427_102000_0000.pdf",
+      "fileName": "LIFE_EATER_YEAR_TWO_20260427_102000_0000.pdf",
+      "desc": "In a rain-slicked neon metropolis governed by AI dynasties, a series of short gritty novels outline a cybernetic detective's quest to isolate a rogue ghost code before it claims the city."
+    }
+  ]
+}

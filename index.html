@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -77,7 +76,7 @@
   <!-- ================= FEATURED HERO BANNER ================= -->
   <section class="relative w-full h-[75vh] md:h-[85vh] flex items-end pb-12 md:pb-24 px-6 md:px-12 overflow-hidden">
     <div class="absolute inset-0 z-0">
-      <img src="Blurred.png" alt="Flagship Book Background" class="w-full h-full object-cover brightness-[0.3]" />
+      <img src="Blurred.png" alt="Flagship Book Background" class="w-full h-full object-cover brightness-[0.3]" onerror="this.src='https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=1200&q=80'" />
       <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-black/50"></div>
     </div>
 
@@ -97,12 +96,11 @@
           <svg class="w-5 h-5 mr-2 text-black" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
           Read Preview
         </button>
-        <button onclick="addCurrentBookToBookshelf('void-architect')" class="flex items-center bg-zinc-800/80 hover:bg-zinc-700/80 backdrop-blur text-white font-semibold px-5 py-3 rounded-lg transition-transform hover:scale-105 border border-zinc-700">
+        <button onclick="addCurrentBookToBookshelf('blurred')" class="flex items-center bg-zinc-800/80 hover:bg-zinc-700/80 backdrop-blur text-white font-semibold px-5 py-3 rounded-lg transition-transform hover:scale-105 border border-zinc-700">
           <svg class="w-5 h-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
           </svg>
           Add to Bookshelf
-          
         </button>
       </div>
     </div>
@@ -157,10 +155,11 @@
         </button>
       </div>
     </section>
-        <!-- ROW 3: Free books -->
+
+    <!-- ROW 3: FREE BOOKS -->
     <section class="space-y-2 relative group px-6 md:px-12">
       <h2 class="text-lg md:text-2xl font-bold text-zinc-100 flex items-center gap-1 group/title cursor-pointer">
-      FREE BOOKS
+        FREE BOOKS
         <span class="text-xs text-red-500 opacity-0 group-hover/title:opacity-100 transition-opacity ml-2">Browse Genre &rarr;</span>
       </h2>
       
@@ -174,73 +173,65 @@
           <div class="text-zinc-500 text-xs py-4">Booting Database Stream...</div>
         </div>
 
-        <button onclick="scrollRow('thriller-row', 1)" class="absolute right-0 top-0 bottom-0 z-30 w-12 bg-black/60 hover:bg-black/80 text-white opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center border-l border-zinc-900" aria-label="Scroll Right">
+        <button onclick="scrollRow('free-books', 1)" class="absolute right-0 top-0 bottom-0 z-30 w-12 bg-black/60 hover:bg-black/80 text-white opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center border-l border-zinc-900" aria-label="Scroll Right">
           <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg>
         </button>
       </div>
     </section>
       
+    <!-- ================= COUNTDOWN BANNER ================= -->
+    <div class="relative w-full min-h-[500px] flex items-center justify-center bg-cover bg-center px-4 py-16 text-center" 
+         style="background-image: url('Blurred.png');">
       
-      
-      
-      
-      
-<!-- Hero Banner Container -->
-<div class="relative w-full min-h-[500px] flex items-center justify-center bg-cover bg-center px-4 py-16 text-center" 
-     style="background-image: url('Blurred.png');">
-  
-  <!-- Dark Tint Overlay (Ensures text contrast) -->
-  <div class="absolute inset-0 bg-black/60 backdrop-blur-[2px]"></div>
+      <!-- Dark Tint Overlay (Ensures text contrast) -->
+      <div class="absolute inset-0 bg-black/60 backdrop-blur-[2px]"></div>
 
-  <!-- Banner Content Box -->
-  <div class="relative z-10 max-w-2xl mx-auto flex flex-col items-center gap-6 text-white">
-    
+      <!-- Banner Content Box -->
+      <div class="relative z-10 max-w-2xl mx-auto flex flex-col items-center gap-6 text-white">
+        <!-- Book Title & Description -->
+        <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight drop-shadow-md">
+          Blurred
+        </h1>
+        <p class="text-sm md:text-base text-gray-300 max-w-lg leading-relaxed drop-shadow">
+          A gripping thriller that uncovers the chilling secrets buried deep within a forgotten library. Once you open it, there's no turning back.
+        </p>
 
+        <!-- Countdown Timer Container -->
+        <div class="flex items-center justify-center gap-4 mt-4">
+          
+          <!-- Days Grid Box -->
+          <div class="flex flex-col items-center bg-white/10 border border-white/20 rounded-xl p-3 min-w-[70px] backdrop-blur-sm">
+            <span id="days" class="text-2xl md:text-4xl font-black text-red-600">14</span>
+            <span class="text-[10px] uppercase tracking-wider text-gray-400 font-semibold mt-1">Days</span>
+          </div>
 
-    <!-- Book Title & Description -->
-    <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight drop-shadow-md">
-      Blurred
-    </h1>
-    <p class="text-sm md:text-base text-gray-300 max-w-lg leading-relaxed drop-shadow">
-      A gripping thriller that uncovers the chilling secrets buried deep within a forgotten library. Once you open it, there's no turning back.
-    </p>
+          <!-- Hours Grid Box -->
+          <div class="flex flex-col items-center bg-white/10 border border-white/20 rounded-xl p-3 min-w-[70px] backdrop-blur-sm">
+            <span id="hours" class="text-2xl md:text-4xl font-black text-red-600">08</span>
+            <span class="text-[10px] uppercase tracking-wider text-gray-400 font-semibold mt-1">Hours</span>
+          </div>
 
-    <!-- Countdown Timer Container -->
-    <div class="flex items-center justify-center gap-4 mt-4">
-      
-      <!-- Days Grid Box -->
-      <div class="flex flex-col items-center bg-white/10 border border-white/20 rounded-xl p-3 min-w-[70px] backdrop-blur-sm">
-        <span id="days" class="text-2xl md:text-4xl font-black text-red-600">14</span>
-        <span class="text-[10px] uppercase tracking-wider text-gray-400 font-semibold mt-1">Days</span>
+          <!-- Minutes Grid Box -->
+          <div class="flex flex-col items-center bg-white/10 border border-white/20 rounded-xl p-3 min-w-[70px] backdrop-blur-sm">
+            <span id="minutes" class="text-2xl md:text-4xl font-black text-red-600">45</span>
+            <span class="text-[10px] uppercase tracking-wider text-gray-400 font-semibold mt-1">Mins</span>
+          </div>
+
+          <!-- Seconds Grid Box -->
+          <div class="flex flex-col items-center bg-white/10 border border-white/20 rounded-xl p-3 min-w-[70px] backdrop-blur-sm animate-pulse">
+            <span id="seconds" class="text-2xl md:text-4xl font-black text-red-600">12</span>
+            <span class="text-[10px] uppercase tracking-wider text-gray-400 font-semibold mt-1">Secs</span>
+          </div>
+
+        </div>
+
+        <!-- Hype Action Button -->
+        <button class="mt-4 px-6 py-3 bg-white text-black font-bold text-sm rounded-lg hover:bg-red-600 hover:text-black transition-all duration-300 shadow-lg active:scale-95">
+          Pre-Order Now
+        </button>
+
       </div>
-
-      <!-- Hours Grid Box -->
-      <div class="flex flex-col items-center bg-white/10 border border-white/20 rounded-xl p-3 min-w-[70px] backdrop-blur-sm">
-        <span id="hours" class="text-2xl md:text-4xl font-black text-red-600">08</span>
-        <span class="text-[10px] uppercase tracking-wider text-gray-400 font-semibold mt-1">Hours</span>
-      </div>
-
-      <!-- Minutes Grid Box -->
-      <div class="flex flex-col items-center bg-white/10 border border-white/20 rounded-xl p-3 min-w-[70px] backdrop-blur-sm">
-        <span id="minutes" class="text-2xl md:text-4xl font-black text-red-600">45</span>
-        <span class="text-[10px] uppercase tracking-wider text-gray-400 font-semibold mt-1">Mins</span>
-      </div>
-
-      <!-- Seconds Grid Box -->
-      <div class="flex flex-col items-center bg-white/10 border border-white/20 rounded-xl p-3 min-w-[70px] backdrop-blur-sm animate-pulse">
-        <span id="seconds" class="text-2xl md:text-4xl font-black text-red-600">12</span>
-        <span class="text-[10px] uppercase tracking-wider text-gray-400 font-semibold mt-1">Secs</span>
-      </div>
-
     </div>
-
-    <!-- Hype Action Button -->
-    <button class="mt-4 px-6 py-3 bg-white text-black font-bold text-sm rounded-lg hover:bg-red-600 hover:text-black transition-all duration-300 shadow-lg active:scale-95">
-      Pre-Order Now
-    </button>
-
-  </div>
-</div>
 
     <!-- ================= PERSISTENT "MY BOOKSHELF" ROW ================= -->
     <section id="bookshelf-section" class="space-y-2 relative group px-6 md:px-12 border-t border-zinc-900 pt-12">
@@ -295,7 +286,8 @@
         
         <div class="pt-4 flex flex-wrap gap-4 items-center justify-between border-t border-zinc-800">
           <div class="flex items-center space-x-4">
-            <button onclick="launchOrderModule()" class="bg-red-600 hover:bg-red-700 text-white font-bold px-6 py-3 rounded-lg text-sm transition-transform hover:scale-105 shadow-md shadow-red-600/25 flex items-center space-x-2">
+            <!-- Dynamic Action Trigger from details overlay modal -->
+            <button onclick="handleBookActionFromModal()" class="bg-red-600 hover:bg-red-700 text-white font-bold px-6 py-3 rounded-lg text-sm transition-transform hover:scale-105 shadow-md shadow-red-600/25 flex items-center space-x-2">
               <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" /></svg>
               <span>Get Digital Copy</span>
               <span id="modal-btn-price" class="bg-red-800 text-white text-xs px-2 py-0.5 rounded ml-2"></span>
@@ -535,37 +527,50 @@
       freebooksContainer.innerHTML ='';
 
       // Render Category 1: Trending
-      localBookInventory.trending_sci_fi.forEach(book => {
-        trendingContainer.appendChild(createBookCardHTML(book));
-      });
+      if (localBookInventory.trending_sci_fi) {
+        localBookInventory.trending_sci_fi.forEach(book => {
+          trendingContainer.appendChild(createBookCardHTML(book));
+        });
+      }
 
       // Render Category 2: Thrillers
-      localBookInventory.thrillers.forEach(book => {
-        thrillerContainer.appendChild(createBookCardHTML(book));
-      });
-      localBookInventory.freebooks.forEach(book => {
-        freebooksContainer.appendChild(createBookCardHTML(book));
-      });
+      if (localBookInventory.thrillers) {
+        localBookInventory.thrillers.forEach(book => {
+          thrillerContainer.appendChild(createBookCardHTML(book));
+        });
+      }
+
+      // Render Category 3: Free Books
+      if (localBookInventory.freebooks) {
+        localBookInventory.freebooks.forEach(book => {
+          freebooksContainer.appendChild(createBookCardHTML(book));
+        });
+      }
     }
 
     // Book Card Component Generator
     function createBookCardHTML(book) {
       const card = document.createElement('div');
       card.className = "book-card w-40 sm:w-48 md:w-56 flex-shrink-0 snap-start bg-zinc-900 rounded-xl overflow-hidden hover:scale-105 transition-all duration-300 shadow-lg cursor-pointer border border-zinc-800 hover:border-red-600";
+      
+      // Safe numerical price parse
+      const priceVal = parseFloat(book.price) || 0;
+      const priceDisplay = priceVal === 0 ? "FREE" : `R${book.price}`;
+
       card.innerHTML = `
         <div class="relative aspect-[2/3] bg-zinc-800">
-          <img src="${book.img}" class="w-full h-full object-cover" alt="${book.title} Cover" />
-          <div class="absolute top-2 right-2 bg-red-600 text-white text-[10px] font-black px-1.5 py-0.5 rounded">${book.badge}</div>
+          <img src="${book.img}" class="w-full h-full object-cover" alt="${book.title} Cover" onerror="this.src='https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=300&q=80'" />
+          <div class="absolute top-2 right-2 bg-red-600 text-white text-[10px] font-black px-1.5 py-0.5 rounded">${book.badge || 'EPUB'}</div>
         </div>
         <div class="p-3">
           <h3 class="text-sm font-semibold truncate text-white">${book.title}</h3>
           <p class="text-xs text-zinc-400 truncate mt-0.5">${book.author}</p>
           <div class="flex items-center justify-between mt-2">
             <div class="flex items-center space-x-1 text-[11px] text-zinc-400">
-              <span class="text-green-500 font-bold">★ ${book.rating}</span>
-              <span>• ${book.pages.split(' ')[0]}p</span>
+              <span class="text-green-500 font-bold">★ ${book.rating || '5.0'}</span>
+              <span>• ${(book.pages || '200').split(' ')[0]}p</span>
             </div>
-            <span class="text-xs font-bold text-red-500">R${book.price}</span>
+            <span class="text-xs font-bold text-red-500">${priceDisplay}</span>
           </div>
         </div>
       `;
@@ -576,7 +581,6 @@
 
     // --- Bookshelf Render & Sync ---
     function renderBookshelf() {
-      const bookshelfSection = document.getElementById('bookshelf-section');
       const emptyState = document.getElementById('empty-bookshelf-state');
       const rowWrapper = document.getElementById('bookshelf-track-wrapper');
       const bookshelfRow = document.getElementById('bookshelf-row');
@@ -596,23 +600,32 @@
       rowWrapper.classList.remove('hidden');
       bookshelfRow.innerHTML = '';
 
-      // Scan local storage IDs and compile owned cards from database.json registry
-      const allBooks = [...(localBookInventory.trending_sci_fi || []), ...(localBookInventory.thrillers || [])];
+      // Compile registry list of all books in database
+      const allBooks = [
+        ...(localBookInventory.trending_sci_fi || []), 
+        ...(localBookInventory.thrillers || []),
+        ...(localBookInventory.freebooks || [])
+      ];
       
       ownedBookshelf.forEach(bookId => {
         const bookObj = allBooks.find(b => b.id === bookId);
         if (bookObj) {
           const ownedCard = document.createElement('div');
           ownedCard.className = "book-card w-40 sm:w-48 md:w-56 flex-shrink-0 snap-start bg-zinc-900 rounded-xl overflow-hidden hover:scale-105 transition-all duration-300 shadow-lg cursor-pointer border border-zinc-800 hover:border-green-500";
+          
+          // Get correct direct download filename and url from JSON
+          const dlUrl = bookObj.downloadUrl || "";
+          const dlName = bookObj.fileName || `${bookObj.title.replace(/\s+/g, '-')}.pdf`;
+
           ownedCard.innerHTML = `
             <div class="relative aspect-[2/3] bg-zinc-800">
-              <img src="${bookObj.img}" class="w-full h-full object-cover" alt="${bookObj.title} Cover" />
+              <img src="${bookObj.img}" class="w-full h-full object-cover" alt="${bookObj.title} Cover" onerror="this.src='https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=300&q=80'" />
               <div class="absolute top-2 right-2 bg-green-600 text-white text-[10px] font-black px-1.5 py-0.5 rounded">OWNED</div>
             </div>
             <div class="p-3">
               <h3 class="text-sm font-semibold truncate text-white">${bookObj.title}</h3>
               <p class="text-xs text-zinc-400 truncate mt-0.5">Unlocked PDF + EPUB</p>
-              <button onclick="event.stopPropagation(); triggerDynamicDirectDownload('${bookObj.id}')" class="w-full mt-3 bg-zinc-800 hover:bg-green-600 text-white text-xs font-bold py-1.5 rounded transition-colors flex items-center justify-center space-x-1">
+              <button onclick="event.stopPropagation(); triggerDownload('${dlUrl}', '${dlName}')" class="w-full mt-3 bg-zinc-800 hover:bg-green-600 text-white text-xs font-bold py-1.5 rounded transition-colors flex items-center justify-center space-x-1">
                 <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
                 <span>Download Book</span>
               </button>
@@ -649,14 +662,16 @@
 
       modalImg.src = data.img;
       modalTitle.textContent = data.title;
-      modalAuthor.textContent = `By ${data.author}`;
-      modalGenre.textContent = data.genre;
-      modalDesc.textContent = data.desc;
+      modalAuthor.textContent = `${data.author}`;
+      modalGenre.textContent = data.genre || 'Sci-Fi';
+      modalDesc.textContent = data.desc || data.description || '';
       
-      modalBadgeRating.textContent = `★ ${data.rating} / 5.0`;
-      modalBadgeYear.textContent = data.year;
-      modalBadgePages.textContent = data.pages;
-      modalBtnPrice.textContent = `R${data.price}`;
+      modalBadgeRating.textContent = `★ ${data.rating || '5.0'} / 5.0`;
+      modalBadgeYear.textContent = data.year || '2026';
+      modalBadgePages.textContent = data.pages || '150 Pages';
+      
+      const priceVal = parseFloat(data.price) || 0;
+      modalBtnPrice.textContent = priceVal === 0 ? "FREE" : `R${data.price}`;
       
       // Update toggle button text if book is already owned
       if (ownedBookshelf.includes(data.id)) {
@@ -709,7 +724,7 @@
 
     function openHeroModal() {
       const heroData = {
-        id: "void-architect",
+        id: "blurred",
         title: "BLURRED",
         author: "Hoyy",
         img: "Blurred.png",
@@ -717,7 +732,9 @@
         rating: "4.8",
         year: "2026",
         pages: "412 Pages",
-        price: "9.99",
+        price: "120",
+        downloadUrl: "",
+        fileName: "",
         desc: "In a quiet cosmic harbor, a brilliant cybernetic engineer unlocks an encoded mathematical formula that threatens to collapse gravity itself. As the physical bounds of space warp around her, she must race to reconstruct the architecture before her universe dissolves into nothingness."
       };
       openModal(heroData);
@@ -745,8 +762,8 @@
 
       orderSumImg.src = currentActiveBook.img;
       orderSumTitle.textContent = currentActiveBook.title;
-      orderSumAuthor.textContent = `By ${currentActiveBook.author}`;
-      orderSumPrice.textContent = `$${currentActiveBook.price}`;
+      orderSumAuthor.textContent = `${currentActiveBook.author}`;
+      orderSumPrice.textContent = `R${currentActiveBook.price}`;
 
       orderFormStep.classList.remove('hidden');
       orderLoaderStep.classList.add('hidden');
@@ -797,7 +814,7 @@
             bookId: currentActiveBook.id,
             bookTitle: currentActiveBook.title,
             author: currentActiveBook.author,
-            price: `$${currentActiveBook.price}`
+            price: `R${currentActiveBook.price}`
           };
 
           document.getElementById('receipt-delivery-msg').textContent = `EPUB + PDF universal files are ready for secure download. Copy sent to ${email}`;
@@ -959,46 +976,86 @@
       toast.classList.add('translate-y-20', 'opacity-0');
     }
     
-    
-    
-    
-    
-    
-     // 1. Set the exact release date and time here (YYYY-MM-DDTHH:MM:SS format)
-  const releaseDate = new Date("2026-09-12T00:00:00").getTime();
+    // --- Release countdown timer config ---
+    const releaseDate = new Date("2026-09-12T00:00:00").getTime();
 
-  // 2. Update the countdown display box every single second
-  const countdownTimer = setInterval(function() {
-    
-    // Get the current local system time stamp
-    const now = new Date().getTime();
-    
-    // Calculate the total remaining distance between now and the target date
-    const timeRemaining = releaseDate - now;
-    
-    // 3. Math calculations for Days, Hours, Minutes, and Seconds
-    const days = Math.floor(timeRemaining / (1000 * 60 * 60 * 24));
-    const hours = Math.floor((timeRemaining % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-    const minutes = Math.floor((timeRemaining % (1000 * 60 * 60)) / (1000 * 60));
-    const seconds = Math.floor((timeRemaining % (1000 * 60)) / 1000);
-    
-    // 4. Inject the computed values directly into your HTML page view elements
-    document.getElementById("days").innerText = days < 10 ? "0" + days : days;
-    document.getElementById("hours").innerText = hours < 10 ? "0" + hours : hours;
-    document.getElementById("minutes").innerText = minutes < 10 ? "0" + minutes : minutes;
-    document.getElementById("seconds").innerText = seconds < 10 ? "0" + seconds : seconds;
-    
-    // 5. Safety check: What happens if the clock countdown finishes hits zero?
-    if (timeRemaining < 0) {
-      clearInterval(countdownTimer);
+    const countdownTimer = setInterval(function() {
+      const now = new Date().getTime();
+      const timeRemaining = releaseDate - now;
       
-      // Select the countdown row parent element and display a message instead
-      document.getElementById("days").parentElement.parentElement.innerHTML = 
-        `<span class="text-xl md:text-2xl font-black text-red-600 uppercase tracking-widest animate-bounce">
-          Available Now!
-         </span>`;
+      const days = Math.floor(timeRemaining / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((timeRemaining % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((timeRemaining % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((timeRemaining % (1000 * 60)) / 1000);
+      
+      document.getElementById("days").innerText = days < 10 ? "0" + days : days;
+      document.getElementById("hours").innerText = hours < 10 ? "0" + hours : hours;
+      document.getElementById("minutes").innerText = minutes < 10 ? "0" + minutes : minutes;
+      document.getElementById("seconds").innerText = seconds < 10 ? "0" + seconds : seconds;
+      
+      if (timeRemaining < 0) {
+        clearInterval(countdownTimer);
+        document.getElementById("days").parentElement.parentElement.innerHTML = 
+          `<span class="text-xl md:text-2xl font-black text-red-600 uppercase tracking-widest animate-bounce">
+            Available Now!
+           </span>`;
+      }
+    }, 1000);
+
+    // ================= CORE ACTION HANDLER FUNCTIONS =================
+    
+    // Reads active book from details overlay modal dynamically on click
+    function handleBookActionFromModal() {
+      const priceVal = parseFloat(currentActiveBook.price) || 0;
+      const downloadUrl = currentActiveBook.downloadUrl || '';
+      const fileName = currentActiveBook.fileName || '';
+      const bookId = currentActiveBook.id;
+      
+      handleBookAction(priceVal, downloadUrl, fileName, bookId);
     }
-  }, 1000);
+
+    // Central control gateway: Decides whether to download or open payment screen
+    function handleBookAction(price, downloadUrl, fileName, bookId) {
+      if (price === 0) {
+        // Runs instant download process for free books
+        triggerDownload(downloadUrl, fileName);
+      } else {
+        // Standard Checkout Sequence for paid manuscripts
+        launchOrderModule();
+      }
+    }
+
+    // Invisible anchor generator with strict URL space-encoding and mobile fail-safes
+    function triggerDownload(fileUrl, fileName) {
+      if (!fileUrl) {
+        showNotification("File location not available yet. Added to library wishlist.");
+        return;
+      }
+      
+      showNotification(`Starting secure download: ${fileName}`);
+
+      // Encode space characters (like " ") as %20 so browsers can read the path correctly
+      const cleanUrl = encodeURI(fileUrl);
+
+      // Create a virtual, temporary download link
+      const hiddenLink = document.createElement('a');
+      hiddenLink.href = cleanUrl;
+      hiddenLink.download = fileName;
+      hiddenLink.target = "_blank"; // Fixes download blocking inside mobile webviews
+      hiddenLink.rel = "noopener noreferrer";
+
+      document.body.appendChild(hiddenLink);
+      hiddenLink.click();
+      document.body.removeChild(hiddenLink);
+
+      // Mobile/Iframe Fail-Safe Strategy:
+      // If the virtual click was blocked by browser sandbox restrictions, we open the file 
+      // directly in a new tab as a secure backup so the mobile operating system can save it.
+      setTimeout(() => {
+        window.open(cleanUrl, '_blank');
+      }, 300);
+    }
   </script>
 </body>
 </html>
+
