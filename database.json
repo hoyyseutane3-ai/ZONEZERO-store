@@ -14,7 +14,7 @@
 "desc": "In a quiet cosmic harbor, a brilliant cybernetic engineer unlocks an encoded mathematical formula that threatens to collapse gravity itself. As the physical bounds of space warp around her, she must race to reconstruct the architecture before her universe dissolves into nothingness."
 },
 {
-"id": "neon-rain",
+"id": "life eater",
 "title": "Life Eater",
 "author": "by Hoyy",
 "img": "LIFE_EATER_YEAR_ONE.png",
@@ -27,24 +27,24 @@
 "desc": "In a rain-slicked neon metropolis governed by AI dynasties, a series of short gritty novels outline a cybernetic detective's quest to isolate a rogue ghost code before it claims the city."
 },
 {
-"id": "last-outpost",
-"title": "THE LAST OUTPOST",
-"author": "H.G. Wells III",
-"img": "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=80&w=800",
-"genre": "Hard Sci-Fi",
+"id": "Life eater 2",
+"title": "Life eater 2",
+"author": "by hoyy",
+"img": "LIFE_EATER_2.png",
+"genre": "Sci-Fi ● Horror",
 "rating": "4.9",
-"year": "2024",
+"year": "2026",
 "pages": "520 Pages",
 "price": "1.99",
-"badge": "CLASSIC",
+"badge": "series",
 "desc": "An expeditionary research crew lands on a decommissioned terraforming vessel near Kepler-186f. They are forced to spark up the old fusion core to survive, discovering why the initial crew vanished."
 },
 {
-"id": "echoes-dust",
-"title": "ECHOES OF DUST",
-"author": "K.L. Sterling",
-"img": "https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&q=80&w=800",
-"genre": "Post-Apocalyptic",
+"id": "Life Eater 3",
+"title": "Life Eater 3",
+"author": "by hoyy",
+"img": "LIFE_EATER_3.png",
+"genre": "Sci-fi ● Horror",
 "rating": "4.3",
 "year": "2025",
 "pages": "380 Pages",
@@ -53,33 +53,28 @@
 "desc": "In a world returned to horses and solar steam power following a tech crash, a nomadic cartographer agrees to safely convey an orphan harboring data cores across the scorched badlands."
 }
 ],
+
+
+
+
+
+
+
 "thrillers": [
 {
-"id": "the-grid",
-"title": "THE GRID",
-"author": "David Fincher Jr.",
-"img": "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&q=80&w=800",
-"genre": "Techno-Thriller",
-"rating": "4.7",
+"id": "life eater",
+"title": "Life Eater",
+"author": "by Hoyy",
+"img": "LIFE_EATER_YEAR_ONE.png",
+"genre": "horror • Noir",
+"rating": "4.9",
 "year": "2025",
-"pages": "445 Pages",
-"price": "8.99",
+"pages": "328 Pages",
+"price": "7.99",
 "badge": "PDF + EPUB",
-"desc": "Deep within a localized mainframe web grid, a security specialist finds herself trapped in a brutal automated decryption game. To escape, she must solve high-stakes cryptograms before the server clears the physical sector."
+"desc": "In a rain-slicked neon metropolis governed by AI dynasties, a series of short gritty novels outline a cybernetic detective's quest to isolate a rogue ghost code before it claims the city."
 },
-{
-"id": "submerged",
-"title": "SUBMERGED",
-"author": "Claire de Lune",
-"img": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&q=80&w=800",
-"genre": "Psychological Thriller",
-"rating": "4.4",
-"year": "2026",
-"pages": "360 Pages",
-"price": "9.49",
-"badge": "HOT",
-"desc": "Deep underwater in an isolated trench, research station aquanauts discover they have lost communications. Soon, mysterious frequencies turn their routine mission into a struggle to preserve sanity."
-},
+
 {
 "id": "ghost-protocol",
 "title": "GHOST PROTOCOL",
@@ -106,5 +101,20 @@
 "badge": "PDF + EPUB",
 "desc": "In a rain-slicked neon metropolis governed by AI dynasties, a series of short gritty novels outline a cybernetic detective's quest to isolate a rogue ghost code before it claims the city."
 }
-]
+],
+"freebooks": [
+{  
+  "id": "life eater",
+"title": "Life Eater",
+"author": "by Hoyy",
+"img": "LIFE_EATER_YEAR_ONE.png",
+"genre": "horror • Noir",
+"rating": "4.9",
+"year": "2025",
+"pages": "329 Pages",
+"price": "7.99",
+"badge": "PDF + EPUB",
+"desc": "In a rain-slicked neon metropolis governed by AI dynasties, a series of short gritty novels outline a cybernetic detective's quest to isolate a rogue ghost code before it claims the city."
+}
+  ]
 }
