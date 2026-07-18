@@ -1,0 +1,876 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZONEZERO | Digital Bookstore</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Custom Styles for Scrollbars & Animations -->
+  <style>
+    /* Hide scrollbar for Chrome, Safari and Opera */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    /* Hide scrollbar for IE, Edge and Firefox */
+    .no-scrollbar {
+      -ms-overflow-style: none;  /* IE and Edge */
+      scrollbar-width: none;  /* Firefox */
+    }
+    
+    /* Smooth transitions */
+    .modal-backdrop {
+      backdrop-filter: blur(0px);
+      transition: backdrop-filter 0.3s ease, background-color 0.3s ease;
+    }
+    .modal-backdrop.active {
+      backdrop-filter: blur(12px);
+    }
+  </style>
+</head>
+<body class="bg-black text-white font-sans antialiased overflow-x-hidden selection:bg-red-600 selection:text-white">
+
+  <!-- ================= FLOATING HEADER ================= -->
+  <header id="main-header" class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 bg-black/70 backdrop-blur-md border-b border-white/10 py-4 px-6 md:px-12 flex items-center justify-between">
+    <!-- Left: Brand Logo & Links -->
+    <div class="flex items-center space-x-10">
+      <a href="#" class="text-white font-extrabold text-2xl tracking-widest hover:scale-105 transition-transform">ZONEZERO</a>
+      <nav class="hidden md:flex items-center space-x-6 text-sm font-medium text-zinc-300">
+        <a href="#" class="hover:text-white transition-colors text-white">Home</a>
+        <a href="#" class="hover:text-white transition-colors">Digital Library</a>
+        <a href="#" class="hover:text-white transition-colors">eBook Bundles</a>
+        <a href="#bookshelf-section" class="hover:text-white transition-colors">Our Bookshelf</a>
+      </nav>
+    </div>
+
+    <!-- Right: Search, Call to Action, Mobile Menu -->
+    <div class="flex items-center space-x-4">
+      <button onclick="showNotification('Book search feature coming soon!')" class="text-zinc-300 hover:text-white transition-colors p-2" aria-label="Search Collection">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+        </svg>
+      </button>
+      
+      <button onclick="launchClubModal()" class="bg-red-600 hover:bg-red-700 text-white text-xs md:text-sm font-bold px-4 py-2 rounded-full shadow-lg shadow-red-600/20 hover:shadow-red-600/40 transition-all duration-300 hover:scale-105">
+        Join Club
+      </button>
+
+      <button id="mobile-menu-btn" class="md:hidden text-zinc-300 hover:text-white transition-colors p-2" aria-label="Toggle Navigation Menu">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path id="menu-icon" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Dropdown Menu -->
+  <div id="mobile-menu" class="fixed inset-0 bg-black/95 z-30 hidden flex-col justify-center items-center space-y-8 text-xl font-semibold">
+    <a href="#" class="hover:text-red-500 transition-colors">Home</a>
+    <a href="#" class="hover:text-red-500 transition-colors">Digital Library</a>
+    <a href="#" class="hover:text-red-500 transition-colors">eBook Bundles</a>
+    <a href="#bookshelf-section" onclick="mobileMenuBtn.click()" class="hover:text-red-500 transition-colors">My Bookshelf</a>
+    <button onclick="launchClubModal();" class="bg-red-600 hover:bg-red-700 text-white text-sm font-bold px-6 py-2.5 rounded-full mt-4">Join Club</button>
+  </div>
+
+
+  <!-- ================= FEATURED HERO BANNER ================= -->
+  <section class="relative w-full h-[75vh] md:h-[85vh] flex items-end pb-12 md:pb-24 px-6 md:px-12 overflow-hidden">
+    <div class="absolute inset-0 z-0">
+      <img src="Blurred.png" alt="Flagship Book Background" class="w-full h-full object-cover brightness-[0.3]" />
+      <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-black/50"></div>
+    </div>
+
+    <!-- Hero Content Info -->
+    <div class="relative z-10 max-w-2xl">
+      <div class="flex items-center space-x-2 mb-3">
+        <span class="bg-red-600 text-[10px] uppercase tracking-widest font-black px-2 py-0.5 rounded">New in town</span>
+        <span class="text-zinc-300 text-xs md:text-sm font-semibold">By Hoyy</span>
+      </div>
+      <h1 class="text-4xl md:text-6xl font-black tracking-tight leading-tight mb-4">BLURRED</h1>
+      <p class="text-zinc-300 text-sm md:text-base leading-relaxed mb-6 line-clamp-3">
+        In a quiet cosmic harbor, a brilliant cybernetic engineer unlocks an encoded mathematical formula that threatens to collapse gravity itself. As the physical bounds of space warp around her, she must race to reconstruct the architecture before her universe dissolves into nothingness.
+      </p>
+      
+      <div class="flex flex-wrap gap-4">
+        <button onclick="openHeroModal()" class="flex items-center bg-white hover:bg-zinc-200 text-black font-bold px-6 py-3 rounded-lg transition-transform hover:scale-105">
+          <svg class="w-5 h-5 mr-2 text-black" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          Read Preview
+        </button>
+        <button onclick="addCurrentBookToBookshelf('void-architect')" class="flex items-center bg-zinc-800/80 hover:bg-zinc-700/80 backdrop-blur text-white font-semibold px-5 py-3 rounded-lg transition-transform hover:scale-105 border border-zinc-700">
+          <svg class="w-5 h-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+          </svg>
+          Add to Bookshelf
+          
+        </button>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ================= HORIZONTAL BOOK ROWS (DYNAMICAL LOAD FROM BACKEND JSON) ================= -->
+  <main class="relative z-10 -mt-12 md:-mt-20 pb-12 space-y-12">
+    
+    <!-- ROW 1: TRENDING NOVELS -->
+    <section class="space-y-5 relative group px-6 md:px-12">
+      <h2 class="text-lg md:text-2xl font-bold text-zinc-100 flex items-center gap-1 group/title cursor-pointer mt-6">
+        NEW IN TOWN
+        <span class="text-xs text-red-500 opacity-0 group-hover/title:opacity-100 transition-opacity ml-2">Browse Genre &rarr;</span>
+      </h2>
+      
+      <div class="relative flex items-center">
+        <button onclick="scrollRow('trending-row', -1)" class="absolute left-0 top-0 bottom-0 z-30 w-12 bg-black/60 hover:bg-black/80 text-white opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center border-r border-zinc-900" aria-label="Scroll Left">
+          <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M15 19l-7-7 7-7"/></svg>
+        </button>
+
+        <div id="trending-row" class="flex gap-4 overflow-x-auto no-scrollbar snap-x snap-mandatory scroll-smooth w-full py-4">
+          <!-- Populated Dynamically via Local-Backend JSON -->
+          <div class="text-zinc-500 text-xs py-4">Booting Database Stream...</div>
+        </div>
+
+        <button onclick="scrollRow('trending-row', 1)" class="absolute right-0 top-0 bottom-0 z-30 w-12 bg-black/60 hover:bg-black/80 text-white opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center border-l border-zinc-900" aria-label="Scroll Right">
+          <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ROW 2: THRILLER & SUSPENSE -->
+    <section class="space-y-2 relative group px-6 md:px-12">
+      <h2 class="text-lg md:text-2xl font-bold text-zinc-100 flex items-center gap-1 group/title cursor-pointer">
+        Techno-Thrillers & Suspense
+        <span class="text-xs text-red-500 opacity-0 group-hover/title:opacity-100 transition-opacity ml-2">Browse Genre &rarr;</span>
+      </h2>
+      
+      <div class="relative flex items-center">
+        <button onclick="scrollRow('thriller-row', -1)" class="absolute left-0 top-0 bottom-0 z-30 w-12 bg-black/60 hover:bg-black/80 text-white opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center border-r border-zinc-900" aria-label="Scroll Left">
+          <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M15 19l-7-7 7-7"/></svg>
+        </button>
+
+        <div id="thriller-row" class="flex gap-4 overflow-x-auto no-scrollbar snap-x snap-mandatory scroll-smooth w-full py-4">
+          <!-- Populated Dynamically via Local-Backend JSON -->
+          <div class="text-zinc-500 text-xs py-4">Booting Database Stream...</div>
+        </div>
+
+        <button onclick="scrollRow('thriller-row', 1)" class="absolute right-0 top-0 bottom-0 z-30 w-12 bg-black/60 hover:bg-black/80 text-white opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center border-l border-zinc-900" aria-label="Scroll Right">
+          <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ================= PERSISTENT "MY BOOKSHELF" ROW ================= -->
+    <section id="bookshelf-section" class="space-y-2 relative group px-6 md:px-12 border-t border-zinc-900 pt-12">
+      <h2 class="text-lg md:text-2xl font-bold text-zinc-100 flex items-center gap-2">
+        <span class="text-red-500">My Bookshelf</span>
+        <span class="bg-red-600/10 text-red-500 border border-red-500/20 text-[10px] px-2 py-0.5 rounded-full uppercase" id="bookshelf-count">0 Books</span>
+      </h2>
+      
+      <div id="empty-bookshelf-state" class="border border-dashed border-zinc-800 rounded-2xl py-12 px-6 text-center max-w-md">
+        <p class="text-zinc-500 text-sm">Your bookshelf is empty. Purchase a digital manuscript or add one to your shelf to unlock local downloads!</p>
+      </div>
+
+      <div id="bookshelf-track-wrapper" class="relative flex items-center hidden">
+        <div id="bookshelf-row" class="flex gap-4 overflow-x-auto no-scrollbar snap-x snap-mandatory scroll-smooth w-full py-4">
+          <!-- Populated Dynamically via Owned Bookshelf State -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- ================= DYNAMIC DETAILS OVERLAY MODAL ================= -->
+  <div id="book-modal" class="fixed inset-0 z-50 flex items-center justify-center hidden p-4 md:p-6">
+    <div id="modal-overlay" class="absolute inset-0 bg-black/85 modal-backdrop"></div>
+    
+    <div class="relative bg-zinc-900 text-white rounded-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto no-scrollbar shadow-2xl z-10 border border-zinc-800 transform scale-95 opacity-0 transition-all duration-300 ease-out" id="modal-card">
+      <div class="absolute top-4 right-4 z-20">
+        <button id="close-modal" class="bg-black/60 text-white w-10 h-10 rounded-full flex items-center justify-center hover:bg-black/90 transition-colors border border-zinc-800 focus:outline-none" aria-label="Close details">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      
+      <div class="relative h-60 sm:h-72 md:h-80 w-full overflow-hidden flex-shrink-0">
+        <img id="modal-img" src="" class="w-full h-full object-cover" alt="Book cover details" />
+        <div class="absolute inset-0 bg-gradient-to-t from-zinc-900 via-transparent to-transparent"></div>
+        <div class="absolute bottom-4 left-6 flex flex-wrap items-center gap-3">
+          <span id="modal-badge-rating" class="bg-green-500/20 text-green-400 font-bold border border-green-500/30 text-xs px-2.5 py-1 rounded"></span>
+          <span id="modal-badge-year" class="text-zinc-300 font-semibold text-xs md:text-sm"></span>
+          <span id="modal-badge-pages" class="text-zinc-300 font-semibold text-xs md:text-sm"></span>
+        </div>
+      </div>
+      
+      <div class="p-6 md:p-8 space-y-4">
+        <div>
+          <h2 id="modal-title" class="text-2xl md:text-4xl font-extrabold tracking-tight mb-1"></h2>
+          <p id="modal-author" class="text-zinc-400 font-medium text-sm md:text-base mb-1"></p>
+          <p id="modal-genre" class="text-red-500 font-bold text-xs md:text-sm tracking-wide uppercase"></p>
+        </div>
+        
+        <p id="modal-desc" class="text-zinc-300 leading-relaxed text-sm md:text-base"></p>
+        
+        <div class="pt-4 flex flex-wrap gap-4 items-center justify-between border-t border-zinc-800">
+          <div class="flex items-center space-x-4">
+            <button onclick="launchOrderModule()" class="bg-red-600 hover:bg-red-700 text-white font-bold px-6 py-3 rounded-lg text-sm transition-transform hover:scale-105 shadow-md shadow-red-600/25 flex items-center space-x-2">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" /></svg>
+              <span>Get Digital Copy</span>
+              <span id="modal-btn-price" class="bg-red-800 text-white text-xs px-2 py-0.5 rounded ml-2"></span>
+            </button>
+          </div>
+          <button onclick="toggleBookshelfButton(this)" id="modal-watchlist-btn" class="flex items-center text-zinc-300 hover:text-white transition-colors py-2 text-sm">
+            <svg class="w-5 h-5 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+            </svg>
+            Add to Bookshelf
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ================= SECURE CHECKOUT MODULE ================= -->
+  <div id="order-modal" class="fixed inset-0 z-50 flex items-center justify-center hidden p-4 md:p-6">
+    <div id="order-overlay" class="absolute inset-0 bg-black/90 backdrop-blur-md"></div>
+    
+    <div class="relative bg-zinc-950 border border-zinc-800 text-white rounded-2xl max-w-md w-full max-h-[90vh] overflow-y-auto no-scrollbar shadow-2xl z-10 transition-all duration-300 transform scale-95 opacity-0" id="order-card">
+      <button onclick="closeOrderModule()" class="absolute top-4 right-4 text-zinc-400 hover:text-white transition-colors z-20">✕</button>
+      
+      <div id="order-step-form" class="p-6 md:p-8 space-y-6">
+        <div class="text-center border-b border-zinc-900 pb-4">
+          <h3 class="text-lg font-bold uppercase tracking-wider text-red-500">Secure Digital Checkout</h3>
+          <p class="text-xs text-zinc-400 mt-1">Instant DRM-authenticated delivery</p>
+        </div>
+
+        <div class="flex items-center space-x-4 bg-zinc-900/50 p-3 rounded-xl border border-zinc-900">
+          <img id="order-summary-img" class="w-16 h-24 object-cover rounded-lg shadow-md border border-zinc-800" src="" alt="Selected book preview" />
+          <div class="flex-1 min-w-0">
+            <h4 id="order-summary-title" class="font-bold text-white truncate text-base"></h4>
+            <p id="order-summary-author" class="text-xs text-zinc-400 truncate mt-0.5"></p>
+            <p class="text-xs font-semibold text-zinc-500 mt-1">Format: PDF + EPUB Universal file</p>
+          </div>
+          <div class="text-right">
+            <span id="order-summary-price" class="text-lg font-black text-red-500"></span>
+          </div>
+        </div>
+
+        <div class="space-y-4">
+          <div class="space-y-1.5">
+            <label for="buyer-email" class="text-xs uppercase font-bold tracking-wider text-zinc-400">Delivery Email Address</label>
+            <input type="email" id="buyer-email" required class="w-full bg-zinc-900 border border-zinc-800 rounded-lg py-3 px-4 text-sm text-white focus:outline-none focus:border-red-600 focus:ring-1 focus:ring-red-600 transition-all placeholder:text-zinc-600" placeholder="your.name@example.com" />
+          </div>
+
+          <div class="space-y-2 border-t border-zinc-900 pt-4">
+            <label class="text-xs uppercase font-bold tracking-wider text-zinc-400 block mb-2">Select Payment Method</label>
+            <div id="simulated-payment-container" class="space-y-3">
+              <button onclick="submitSimulatedPayment('Sandbox Credit Card')" class="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-3 px-4 rounded-xl text-sm transition-transform active:scale-95 flex items-center justify-center space-x-2">
+                <span>Pay with Sandbox Card</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 2: PROCESSING SCREEN -->
+      <div id="order-step-loader" class="p-12 hidden flex-col items-center justify-center text-center space-y-6">
+        <div class="relative w-16 h-16">
+          <div class="absolute inset-0 rounded-full border-4 border-zinc-800"></div>
+          <div class="absolute inset-0 rounded-full border-4 border-t-red-600 animate-spin"></div>
+        </div>
+        <div>
+          <h4 class="text-lg font-bold text-white">Authenticating Secure Token</h4>
+          <p id="loader-status-text" class="text-xs text-zinc-500 mt-1">Contacting payment processor networks...</p>
+        </div>
+      </div>
+
+      <!-- STEP 3: SUCCESS & RETRIEVAL -->
+      <div id="order-step-receipt" class="p-6 md:p-8 hidden space-y-6 text-center">
+        <div class="mx-auto w-16 h-16 bg-green-500/10 border border-green-500/30 text-green-500 rounded-full flex items-center justify-center shadow-lg">
+          <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
+        </div>
+
+        <div>
+          <h3 class="text-xl font-extrabold text-white">Payment Authorized!</h3>
+          <p id="receipt-delivery-msg" class="text-xs text-zinc-400 mt-1"></p>
+        </div>
+
+        <div class="bg-zinc-900 border border-zinc-800 p-4 rounded-xl text-left space-y-2">
+          <div class="flex justify-between text-xs">
+            <span class="text-zinc-500">Transaction ID:</span>
+            <span class="font-mono text-zinc-300" id="receipt-id"></span>
+          </div>
+          <div class="flex justify-between text-xs border-t border-zinc-800 pt-2 mt-2">
+            <span class="text-zinc-400 font-bold">Total Settled:</span>
+            <span class="text-red-500 font-bold" id="receipt-final-price"></span>
+          </div>
+        </div>
+
+        <div class="space-y-3">
+          <button onclick="triggerActualBookFileCompile()" class="w-full bg-white hover:bg-zinc-200 text-black font-bold py-3 rounded-xl text-sm transition-transform active:scale-95 flex items-center justify-center space-x-2">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
+            <span>Download Book Now (.epub)</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ================= CLUB SUBSCRIPTION MODAL ================= -->
+  <div id="club-modal" class="fixed inset-0 z-50 flex items-center justify-center hidden p-4 md:p-6">
+    <div id="club-overlay" class="absolute inset-0 bg-black/90 backdrop-blur-md"></div>
+    <div class="relative bg-zinc-950 border border-zinc-800 text-white rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto no-scrollbar shadow-2xl z-10 transition-all duration-300 transform scale-95 opacity-0" id="club-card">
+      <button onclick="closeClubModal()" class="absolute top-4 right-4 text-zinc-400 hover:text-white transition-colors z-20">✕</button>
+
+      <div class="p-6 md:p-8 space-y-6">
+        <div class="text-center pb-4 border-b border-zinc-900">
+          <span class="bg-red-600/10 text-red-500 text-xs font-black px-3 py-1 rounded-full border border-red-500/20 uppercase tracking-widest">ZoneZero Syndicate</span>
+          <h3 class="text-2xl font-black mt-3">JOIN THE NETRUNNER CLUB</h3>
+          <p class="text-xs text-zinc-400 mt-1.5">Gain priority access to encrypted manuscripts and data libraries</p>
+        </div>
+
+        <div class="space-y-4">
+          <div class="relative bg-zinc-900/40 border border-zinc-800 hover:border-zinc-700 p-4 rounded-xl transition-all cursor-pointer flex justify-between items-center group" onclick="selectClubTier('Novice Tracker', '$0.00')">
+            <div class="space-y-1">
+              <h4 class="font-bold text-white text-sm md:text-base group-hover:text-red-500 transition-colors">Novice Tracker</h4>
+              <p class="text-xs text-zinc-400">Basic reading preview rights & bookmarks</p>
+            </div>
+            <div class="text-right">
+              <span class="text-zinc-500 font-bold text-sm block">Free</span>
+            </div>
+          </div>
+
+          <div class="relative bg-zinc-900/80 border-2 border-red-600 p-4 rounded-xl transition-all cursor-pointer flex justify-between items-center group shadow-md shadow-red-600/10" onclick="selectClubTier('Netrunner License', '$4.99')">
+            <div class="absolute -top-3 right-4 bg-red-600 text-white text-[9px] font-black tracking-widest px-2 py-0.5 rounded-full uppercase">Most Popular</div>
+            <div class="space-y-1">
+              <h4 class="font-bold text-white text-sm md:text-base">Netrunner License</h4>
+              <p class="text-xs text-zinc-300">2 digital books monthly + companion art files</p>
+            </div>
+            <div class="text-right">
+              <span class="text-red-500 font-extrabold text-sm block">$4.99/mo</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ================= GLOBAL NOTIFICATION TOAST ================= -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 flex items-center bg-zinc-900 border border-zinc-800 text-white rounded-xl shadow-2xl p-4 transform translate-y-20 opacity-0 transition-all duration-300 max-w-sm w-full">
+    <div class="p-2 bg-red-600/20 text-red-500 rounded-lg mr-3">
+      <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+      </svg>
+    </div>
+    <div class="flex-1">
+      <p id="toast-msg" class="text-sm font-semibold"></p>
+    </div>
+    <button onclick="hideToast()" class="text-zinc-500 hover:text-white transition-colors ml-4 focus:outline-none">✕</button>
+  </div>
+
+
+  <!-- ================= LOGIC & INTERACTION SCRIPTS ================= -->
+  <script>
+    // --- GLOBAL STORE MEMORY DATABASE STATE ---
+    let localBookInventory = {};
+    let ownedBookshelf = JSON.parse(localStorage.getItem('zonezero_bookshelf') || '[]');
+
+    // --- Header Scroll Effect ---
+    const header = document.getElementById('main-header');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        header.classList.add('bg-black/95', 'py-3', 'shadow-xl');
+        header.classList.remove('bg-black/70', 'py-4');
+      } else {
+        header.classList.remove('bg-black/95', 'py-3', 'shadow-xl');
+        header.classList.add('bg-black/70', 'py-4');
+      }
+    });
+
+    // --- Mobile Menu Toggle ---
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const menuIcon = document.getElementById('menu-icon');
+    let isMenuOpen = false;
+
+    mobileMenuBtn.addEventListener('click', () => {
+      isMenuOpen = !isMenuOpen;
+      if (isMenuOpen) {
+        mobileMenu.classList.remove('hidden');
+        mobileMenu.classList.add('flex');
+        menuIcon.setAttribute('d', 'M6 18L18 6M6 6l12 12');
+        document.body.classList.add('overflow-hidden');
+      } else {
+        mobileMenu.classList.add('hidden');
+        mobileMenu.classList.remove('flex');
+        menuIcon.setAttribute('d', 'M4 6h16M4 12h16M4 18h16');
+        document.body.classList.remove('overflow-hidden');
+      }
+    });
+
+    // --- Row Horizontal Scroll buttons ---
+    function scrollRow(rowId, direction) {
+      const container = document.getElementById(rowId);
+      const scrollAmount = container.clientWidth * 0.75;
+      container.scrollBy({
+        left: direction * scrollAmount,
+        behavior: 'smooth'
+      });
+    }
+
+    // --- INITIALIZE DYNAMIC BACKEND DATABASE LOAD ---
+    document.addEventListener("DOMContentLoaded", () => {
+      // Fetch our database.json file in Spck!
+      fetch('database.json')
+        .then(response => {
+          if (!response.ok) throw new Error("Could not load local database.json file!");
+          return response.json();
+        })
+        .then(data => {
+          localBookInventory = data;
+          renderStorefrontRows();
+          renderBookshelf();
+        })
+        .catch(err => {
+          console.error(err);
+          showNotification("Database offline! Create database.json in your Spck folder.");
+        });
+    });
+
+    // --- RENDER DYNAMIC LAYOUTS ---
+    function renderStorefrontRows() {
+      const trendingContainer = document.getElementById('trending-row');
+      const thrillerContainer = document.getElementById('thriller-row');
+
+      trendingContainer.innerHTML = '';
+      thrillerContainer.innerHTML = '';
+
+      // Render Category 1: Trending
+      localBookInventory.trending_sci_fi.forEach(book => {
+        trendingContainer.appendChild(createBookCardHTML(book));
+      });
+
+      // Render Category 2: Thrillers
+      localBookInventory.thrillers.forEach(book => {
+        thrillerContainer.appendChild(createBookCardHTML(book));
+      });
+    }
+
+    // Book Card Component Generator
+    function createBookCardHTML(book) {
+      const card = document.createElement('div');
+      card.className = "book-card w-40 sm:w-48 md:w-56 flex-shrink-0 snap-start bg-zinc-900 rounded-xl overflow-hidden hover:scale-105 transition-all duration-300 shadow-lg cursor-pointer border border-zinc-800 hover:border-red-600";
+      card.innerHTML = `
+        <div class="relative aspect-[2/3] bg-zinc-800">
+          <img src="${book.img}" class="w-full h-full object-cover" alt="${book.title} Cover" />
+          <div class="absolute top-2 right-2 bg-red-600 text-white text-[10px] font-black px-1.5 py-0.5 rounded">${book.badge}</div>
+        </div>
+        <div class="p-3">
+          <h3 class="text-sm font-semibold truncate text-white">${book.title}</h3>
+          <p class="text-xs text-zinc-400 truncate mt-0.5">${book.author}</p>
+          <div class="flex items-center justify-between mt-2">
+            <div class="flex items-center space-x-1 text-[11px] text-zinc-400">
+              <span class="text-green-500 font-bold">★ ${book.rating}</span>
+              <span>• ${book.pages.split(' ')[0]}p</span>
+            </div>
+            <span class="text-xs font-bold text-red-500">$${book.price}</span>
+          </div>
+        </div>
+      `;
+
+      card.addEventListener('click', () => openModal(book));
+      return card;
+    }
+
+    // --- Bookshelf Render & Sync ---
+    function renderBookshelf() {
+      const bookshelfSection = document.getElementById('bookshelf-section');
+      const emptyState = document.getElementById('empty-bookshelf-state');
+      const rowWrapper = document.getElementById('bookshelf-track-wrapper');
+      const bookshelfRow = document.getElementById('bookshelf-row');
+      const countBadge = document.getElementById('bookshelf-count');
+
+      // Sync local Storage
+      localStorage.setItem('zonezero_bookshelf', JSON.stringify(ownedBookshelf));
+      countBadge.textContent = `${ownedBookshelf.length} ${ownedBookshelf.length === 1 ? 'Book' : 'Books'}`;
+
+      if (ownedBookshelf.length === 0) {
+        emptyState.classList.remove('hidden');
+        rowWrapper.classList.add('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      rowWrapper.classList.remove('hidden');
+      bookshelfRow.innerHTML = '';
+
+      // Scan local storage IDs and compile owned cards from database.json registry
+      const allBooks = [...(localBookInventory.trending_sci_fi || []), ...(localBookInventory.thrillers || [])];
+      
+      ownedBookshelf.forEach(bookId => {
+        const bookObj = allBooks.find(b => b.id === bookId);
+        if (bookObj) {
+          const ownedCard = document.createElement('div');
+          ownedCard.className = "book-card w-40 sm:w-48 md:w-56 flex-shrink-0 snap-start bg-zinc-900 rounded-xl overflow-hidden hover:scale-105 transition-all duration-300 shadow-lg cursor-pointer border border-zinc-800 hover:border-green-500";
+          ownedCard.innerHTML = `
+            <div class="relative aspect-[2/3] bg-zinc-800">
+              <img src="${bookObj.img}" class="w-full h-full object-cover" alt="${bookObj.title} Cover" />
+              <div class="absolute top-2 right-2 bg-green-600 text-white text-[10px] font-black px-1.5 py-0.5 rounded">OWNED</div>
+            </div>
+            <div class="p-3">
+              <h3 class="text-sm font-semibold truncate text-white">${bookObj.title}</h3>
+              <p class="text-xs text-zinc-400 truncate mt-0.5">Unlocked PDF + EPUB</p>
+              <button onclick="event.stopPropagation(); triggerDynamicDirectDownload('${bookObj.id}')" class="w-full mt-3 bg-zinc-800 hover:bg-green-600 text-white text-xs font-bold py-1.5 rounded transition-colors flex items-center justify-center space-x-1">
+                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
+                <span>Download Book</span>
+              </button>
+            </div>
+          `;
+          ownedCard.addEventListener('click', () => openModal(bookObj));
+          bookshelfRow.appendChild(ownedCard);
+        }
+      });
+    }
+
+    // --- Modal Controls ---
+    const modal = document.getElementById('book-modal');
+    const modalOverlay = document.getElementById('modal-overlay');
+    const modalCard = document.getElementById('modal-card');
+    
+    const modalImg = document.getElementById('modal-img');
+    const modalTitle = document.getElementById('modal-title');
+    const modalAuthor = document.getElementById('modal-author');
+    const modalGenre = document.getElementById('modal-genre');
+    const modalDesc = document.getElementById('modal-desc');
+    
+    const modalBadgeRating = document.getElementById('modal-badge-rating');
+    const modalBadgeYear = document.getElementById('modal-badge-year');
+    const modalBadgePages = document.getElementById('modal-badge-pages');
+    const modalBtnPrice = document.getElementById('modal-btn-price');
+    const watchlistBtn = document.getElementById('modal-watchlist-btn');
+    const closeModalBtn = document.getElementById('close-modal');
+
+    let currentActiveBook = {};
+
+    function openModal(data) {
+      currentActiveBook = data;
+
+      modalImg.src = data.img;
+      modalTitle.textContent = data.title;
+      modalAuthor.textContent = `By ${data.author}`;
+      modalGenre.textContent = data.genre;
+      modalDesc.textContent = data.desc;
+      
+      modalBadgeRating.textContent = `★ ${data.rating} / 5.0`;
+      modalBadgeYear.textContent = data.year;
+      modalBadgePages.textContent = data.pages;
+      modalBtnPrice.textContent = `$${data.price}`;
+      
+      // Update toggle button text if book is already owned
+      if (ownedBookshelf.includes(data.id)) {
+        watchlistBtn.innerHTML = `
+          <svg class="w-5 h-5 mr-1 text-green-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
+          Saved to Bookshelf
+        `;
+      } else {
+        watchlistBtn.innerHTML = `
+          <svg class="w-5 h-5 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+          </svg>
+          Add to Bookshelf
+        `;
+      }
+
+      modal.classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+
+      setTimeout(() => {
+        modalOverlay.classList.add('active');
+        modalCard.classList.remove('scale-95', 'opacity-0');
+        modalCard.classList.add('scale-100', 'opacity-100');
+      }, 20);
+    }
+
+    function closeModal() {
+      modalOverlay.classList.remove('active');
+      modalCard.classList.remove('scale-100', 'opacity-100');
+      modalCard.classList.add('scale-95', 'opacity-0');
+      
+      setTimeout(() => {
+        modal.classList.add('hidden');
+        document.body.classList.remove('overflow-hidden');
+      }, 300);
+    }
+
+    closeModalBtn.addEventListener('click', closeModal);
+    modalOverlay.addEventListener('click', closeModal);
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (!modal.classList.contains('hidden')) closeModal();
+        if (!orderModal.classList.contains('hidden')) closeOrderModule();
+        if (!clubModal.classList.contains('hidden')) closeClubModal();
+      }
+    });
+
+    function openHeroModal() {
+      const heroData = {
+        id: "void-architect",
+        title: "BLURRED",
+        author: "Hoyy",
+        img: "Blurred.png",
+        genre: "Sci-Fi • Space Opera",
+        rating: "4.8",
+        year: "2026",
+        pages: "412 Pages",
+        price: "9.99",
+        desc: "In a quiet cosmic harbor, a brilliant cybernetic engineer unlocks an encoded mathematical formula that threatens to collapse gravity itself. As the physical bounds of space warp around her, she must race to reconstruct the architecture before her universe dissolves into nothingness."
+      };
+      openModal(heroData);
+    }
+
+
+    // ================= TRANSACTION GATEWAY =================
+    const orderModal = document.getElementById('order-modal');
+    const orderOverlay = document.getElementById('order-overlay');
+    const orderCard = document.getElementById('order-card');
+    
+    const orderFormStep = document.getElementById('order-step-form');
+    const orderLoaderStep = document.getElementById('order-step-loader');
+    const orderReceiptStep = document.getElementById('order-step-receipt');
+
+    const orderSumImg = document.getElementById('order-summary-img');
+    const orderSumTitle = document.getElementById('order-summary-title');
+    const orderSumAuthor = document.getElementById('order-summary-author');
+    const orderSumPrice = document.getElementById('order-summary-price');
+
+    let activeReceiptData = {};
+
+    function launchOrderModule() {
+      closeModal();
+
+      orderSumImg.src = currentActiveBook.img;
+      orderSumTitle.textContent = currentActiveBook.title;
+      orderSumAuthor.textContent = `By ${currentActiveBook.author}`;
+      orderSumPrice.textContent = `$${currentActiveBook.price}`;
+
+      orderFormStep.classList.remove('hidden');
+      orderLoaderStep.classList.add('hidden');
+      orderReceiptStep.classList.add('hidden');
+      document.getElementById('buyer-email').value = '';
+
+      orderModal.classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+
+      setTimeout(() => {
+        orderCard.classList.remove('scale-95', 'opacity-0');
+        orderCard.classList.add('scale-100', 'opacity-100');
+      }, 20);
+    }
+
+    function closeOrderModule() {
+      orderCard.classList.remove('scale-100', 'opacity-100');
+      orderCard.classList.add('scale-95', 'opacity-0');
+      
+      setTimeout(() => {
+        orderModal.classList.add('hidden');
+        document.body.classList.remove('overflow-hidden');
+      }, 300);
+    }
+
+    function submitSimulatedPayment(paymentMethod) {
+      const email = document.getElementById('buyer-email').value;
+      if (!email || !email.includes('@')) {
+        showNotification('Please input a valid delivery email address.');
+        return;
+      }
+
+      orderFormStep.classList.add('hidden');
+      orderLoaderStep.classList.remove('hidden');
+      document.getElementById('loader-status-text').textContent = "Authenticating secure card handshake...";
+
+      setTimeout(() => {
+        document.getElementById('loader-status-text').textContent = "Encrypting DRM file package...";
+        
+        setTimeout(() => {
+          orderLoaderStep.classList.add('hidden');
+          orderReceiptStep.classList.remove('hidden');
+
+          const randTxId = 'ZO-TX-' + Math.floor(Math.random() * 9000000 + 1000000);
+          activeReceiptData = {
+            id: randTxId,
+            email: email,
+            bookId: currentActiveBook.id,
+            bookTitle: currentActiveBook.title,
+            author: currentActiveBook.author,
+            price: `$${currentActiveBook.price}`
+          };
+
+          document.getElementById('receipt-delivery-msg').textContent = `EPUB + PDF universal files are ready for secure download. Copy sent to ${email}`;
+          document.getElementById('receipt-id').textContent = activeReceiptData.id;
+          document.getElementById('receipt-final-price').textContent = activeReceiptData.price;
+
+          // ADD BOOK TO OWNED DATABASE ARRAY DYNAMICALLY UPON PAYMENT
+          addCurrentBookToBookshelf(currentActiveBook.id, true);
+        }, 1200);
+      }, 1200);
+    }
+
+
+    // ================= DYNAMIC CLIENT-SIDE FILE COMPILER =================
+    function triggerActualBookFileCompile() {
+      triggerDynamicDirectDownload(activeReceiptData.bookId, activeReceiptData.bookTitle, activeReceiptData.author, activeReceiptData.id, activeReceiptData.email);
+      closeOrderModule();
+    }
+
+    function triggerDynamicDirectDownload(bookId, bookTitle, author, licenseId, email) {
+      showNotification('Compiling universal file formats...');
+
+      const displayTitle = bookTitle || "ZoneZero Digital Manuscript";
+      const displayAuthor = author || "Syndicate Agent";
+      const displayLicense = licenseId || "ZO-BYPASS-" + Math.floor(Math.random() * 90000 + 10000);
+      const displayEmail = email || "guest@zonezero.com";
+
+      const fileHeaderDRM = `========================================================================\n` +
+                            `                   ZONEZERO SYNDICATE LIBRARY ACCESS                     \n` +
+                            `========================================================================\n` +
+                            `License Signature: ${displayLicense}\n` +
+                            `Authorized Reader: ${displayEmail}\n` +
+                            `Transaction Hash: ${crypto.randomUUID()}\n` +
+                            `Timestamp: ${new Date().toISOString()}\n\n` +
+                            `Book: ${displayTitle}\n` +
+                            `Author: ${displayAuthor}\n` +
+                            `Digital Release: Standard PDF/EPUB Package\n` +
+                            `========================================================================\n\n` +
+                            `[MANUSCRIPT ACCESS DECRYPTED]\n\n` +
+                            `This constitutes a legal file download from ZONEZERO. Below is your secure book sample package:\n\n` +
+                            `CHAPTER 1: The Initial Paradox\n` +
+                            `The sky over Zone Zero didn't fall; it dissolved. It began with the light refraction constants turning a solid shade of copper...\n\n` +
+                            `Thank you for using modern digital ledger transactions on ZONEZERO Bookstore.`;
+
+      const fileBlob = new Blob([fileHeaderDRM], { type: 'application/epub+zip' });
+      const downloadURL = window.URL.createObjectURL(fileBlob);
+
+      const virtualLink = document.createElement('a');
+      virtualLink.href = downloadURL;
+      const sanitizedTitle = (displayTitle).replace(/\s+/g, '_').toLowerCase();
+      virtualLink.download = `${sanitizedTitle}_digital_edition.epub`;
+      
+      document.body.appendChild(virtualLink);
+      virtualLink.click();
+
+      document.body.removeChild(virtualLink);
+      window.URL.revokeObjectURL(downloadURL);
+
+      showNotification('Digital File saved successfully directly to downloads!');
+    }
+
+
+    // ================= BOOKSHELF UTILITIES =================
+    function addCurrentBookToBookshelf(bookId, isSilent = false) {
+      if (!ownedBookshelf.includes(bookId)) {
+        ownedBookshelf.push(bookId);
+        renderBookshelf();
+        if (!isSilent) showNotification("Book added to bookshelf! Scroll down to download.");
+      } else {
+        if (!isSilent) showNotification("This book is already on your bookshelf!");
+      }
+    }
+
+    function toggleBookshelfButton(button) {
+      const isSaved = button.textContent.includes('Saved');
+      const title = modalTitle.textContent;
+      
+      if (isSaved) {
+        // Remove from list
+        ownedBookshelf = ownedBookshelf.filter(id => id !== currentActiveBook.id);
+        renderBookshelf();
+        button.innerHTML = `
+          <svg class="w-5 h-5 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+          </svg>
+          Add to Bookshelf
+        `;
+        showNotification(`Removed: "${title}" from your bookshelf`);
+      } else {
+        addCurrentBookToBookshelf(currentActiveBook.id);
+        button.innerHTML = `
+          <svg class="w-5 h-5 mr-1 text-green-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
+          Saved to Bookshelf
+        `;
+      }
+    }
+
+
+    // ================= CLUB MODAL LOGIC =================
+    const clubModal = document.getElementById('club-modal');
+    const clubOverlay = document.getElementById('club-overlay');
+    const clubCard = document.getElementById('club-card');
+
+    function launchClubModal() {
+      if (isMenuOpen) {
+        mobileMenuBtn.click();
+      }
+      clubModal.classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+
+      setTimeout(() => {
+        clubOverlay.classList.add('active');
+        clubCard.classList.remove('scale-95', 'opacity-0');
+        clubCard.classList.add('scale-100', 'opacity-100');
+      }, 20);
+    }
+
+    function closeClubModal() {
+      clubOverlay.classList.remove('active');
+      clubCard.classList.remove('scale-100', 'opacity-100');
+      clubCard.classList.add('scale-95', 'opacity-0');
+      
+      setTimeout(() => {
+        clubModal.classList.add('hidden');
+        document.body.classList.remove('overflow-hidden');
+      }, 300);
+    }
+
+    function selectClubTier(tierName, price) {
+      closeClubModal();
+      showNotification(`Redirecting Netrunner to secure ${tierName} gateway...`);
+    }
+
+    orderOverlay.addEventListener('click', closeOrderModule);
+    clubOverlay.addEventListener('click', closeClubModal);
+
+
+    // --- Custom Notification System ---
+    let toastTimeout;
+    function showNotification(text) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-msg');
+      
+      toastMsg.textContent = text;
+      
+      clearTimeout(toastTimeout);
+      
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+      
+      toastTimeout = setTimeout(hideToast, 4000);
+    }
+
+    function hideToast() {
+      const toast = document.getElementById('toast');
+      toast.classList.remove('translate-y-0', 'opacity-100');
+      toast.classList.add('translate-y-20', 'opacity-0');
+    }
+  </script>
+</body>
+</html>
+
+```
