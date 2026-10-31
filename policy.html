@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zone Zero | Publishing Admin Console</title>
+    <!-- Tailwind CSS Play CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            black: '#000000',
+                            dark: '#0a0a0a',
+                            card: '#121212',
+                            surface: '#181818',
+                            border: '#262626',
+                            muted: '#a3a3a3'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        heading: ['Space Grotesk', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Strict Monochrome Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 7px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #000000;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #262626;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #404040;
+        }
+    </style>
+</head>
+<body class="bg-brand-black text-neutral-100 font-sans antialiased min-h-screen selection:bg-white selection:text-black flex flex-col">
+
+    <!-- Notification Toast -->
+    <div id="toast-container" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 pointer-events-none transition-all duration-300">
+        <div id="toast-content" class="bg-white text-black font-semibold px-5 py-3 rounded-xl shadow-2xl flex items-center gap-3 text-xs tracking-wide uppercase font-mono">
+            <i data-lucide="check" class="w-4 h-4 text-black"></i>
+            <span id="toast-message">Action completed.</span>
+        </div>
+    </div>
+
+    <!-- Publishing House Admin Banner -->
+    <div class="bg-brand-surface border-b border-brand-border py-2 px-4 text-center text-[11px] font-mono tracking-wider text-neutral-400 uppercase">
+        <span>Zone Zero Publishing Group • Catalog & Asset Management Console</span>
+    </div>
+
+    <!-- Main Navigation Header -->
+    <header class="sticky top-0 z-40 px-4 sm:px-8 py-4 w-full bg-brand-black/95 backdrop-blur-md border-b border-brand-border">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <a href="index.html" class="flex flex-col">
+                    <span class="font-heading font-black tracking-widest text-lg text-white leading-none">ZONE ZERO</span>
+                    <span class="text-[9px] font-mono uppercase tracking-widest text-neutral-500">Publishing Admin</span>
+                </a>
+                <span class="px-2 py-0.5 rounded text-[10px] font-mono uppercase bg-brand-card text-white border border-brand-border">Console</span>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <div id="cloud-status" class="hidden sm:flex items-center gap-2 text-xs font-mono text-neutral-400 px-3 py-1.5 rounded-xl bg-brand-card border border-brand-border">
+                    <span id="cloud-status-dot" class="w-2 h-2 rounded-full bg-white"></span>
+                    <span id="cloud-status-text">Cloud Database Synced</span>
+                </div>
+                <a href="index.html" class="px-4 py-2 rounded-xl bg-brand-card border border-brand-border text-xs font-mono text-neutral-300 hover:text-white hover:border-neutral-500 transition-colors flex items-center gap-2">
+                    <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                    <span>View Storefront</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Admin Container -->
+    <main class="flex-grow pt-8 pb-16 px-4 sm:px-8 max-w-7xl mx-auto w-full space-y-8">
+        
+        <!-- Header Banner -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-brand-card p-6 sm:p-8 rounded-2xl border border-brand-border shadow-2xl">
+            <div>
+                <span class="text-[10px] font-mono text-neutral-500 uppercase tracking-widest block mb-1">Zone Zero Imprint Control</span>
+                <h1 class="font-heading font-bold text-2xl sm:text-3xl text-white tracking-tight">Catalog & Asset Manager</h1>
+                <p class="text-xs font-mono text-neutral-400 mt-1">Manage title listings, auto-compress covers, attach PDF assets, and sync with Firestore.</p>
+            </div>
+            <button onclick="openBookModal()" class="px-6 py-3.5 bg-white text-black font-mono font-bold text-xs uppercase tracking-wider rounded-xl hover:bg-neutral-200 transition-colors flex items-center gap-2 shadow-lg shrink-0">
+                <i data-lucide="plus" class="w-4 h-4"></i>
+                <span>Publish New Volume</span>
+            </button>
+        </div>
+
+        <!-- Inventory Database Table / Grid -->
+        <div class="bg-brand-card border border-brand-border rounded-2xl overflow-hidden shadow-2xl">
+            <div class="p-4 sm:p-6 border-b border-brand-border flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                <div class="flex items-center gap-3 text-xs font-mono text-neutral-400">
+                    <i data-lucide="database" class="w-4 h-4 text-white"></i>
+                    <span>Total Managed Volumes:</span>
+                    <span id="books-count" class="font-bold text-white bg-brand-surface px-2 py-0.5 rounded border border-brand-border">0</span>
+                </div>
+                <div class="relative w-full sm:max-w-xs">
+                    <input 
+                        type="text" 
+                        id="admin-search" 
+                        oninput="filterAdminBooks(this.value)"
+                        placeholder="Search by title or author..." 
+                        class="w-full bg-brand-black border border-brand-border rounded-xl px-3.5 py-2 text-xs text-white placeholder-neutral-500 focus:outline-none focus:border-white font-mono"
+                    />
+                </div>
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="w-full text-left text-xs font-mono">
+                    <thead class="bg-brand-black text-neutral-400 uppercase text-[10px] tracking-wider border-b border-brand-border">
+                        <tr>
+                            <th class="p-4">Cover</th>
+                            <th class="p-4">Title & Author</th>
+                            <th class="p-4">Genre</th>
+                            <th class="p-4">Price</th>
+                            <th class="p-4">Rating / Year</th>
+                            <th class="p-4">PDF Asset</th>
+                            <th class="p-4 text-right">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-books-tbody" class="divide-y divide-brand-border text-neutral-300">
+                        <tr>
+                            <td colspan="7" class="p-8 text-center text-neutral-500">Loading catalog from database...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal for Adding / Editing Book -->
+    <div id="book-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md opacity-0 invisible transition-all duration-300">
+        <div class="bg-brand-card border border-brand-border w-full max-w-2xl rounded-2xl p-6 sm:p-8 relative shadow-2xl space-y-6 max-h-[90vh] overflow-y-auto">
+            <button onclick="closeBookModal()" class="absolute top-4 right-4 p-2 rounded-lg text-neutral-400 hover:text-white hover:bg-brand-surface transition-colors">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <div class="flex items-center gap-3 border-b border-brand-border pb-4">
+                <div class="p-2.5 rounded-xl bg-brand-black border border-brand-border text-white">
+                    <i data-lucide="book-plus" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h3 id="modal-heading" class="font-heading font-bold text-white text-lg">Publish New Book Volume</h3>
+                    <p class="text-xs font-mono text-neutral-400">Specify details, attach cover art, and link PDF documents</p>
+                </div>
+            </div>
+
+            <form id="book-form" onsubmit="saveBook(event)" class="space-y-4 text-xs font-mono">
+                <input type="hidden" id="book-id" />
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="space-y-1">
+                        <label class="text-neutral-400 block">Book Title *</label>
+                        <input type="text" id="form-title" required placeholder="BLURRED (BOOK 1)" class="w-full bg-brand-black border border-brand-border rounded-xl p-3 text-white focus:outline-none focus:border-white">
+                    </div>
+                    <div class="space-y-1">
+                        <label class="text-neutral-400 block">Author *</label>
+                        <input type="text" id="form-author" required placeholder="By Lehlogonolo Seutane" class="w-full bg-brand-black border border-brand-border rounded-xl p-3 text-white focus:outline-none focus:border-white">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                    <div class="space-y-1">
+                        <label class="text-neutral-400 block">Price (ZAR R) *</label>
+                        <input type="number" step="0.01" id="form-price" required placeholder="0.00 for Free" class="w-full bg-brand-black border border-brand-border rounded-xl p-3 text-white focus:outline-none focus:border-white">
+                    </div>
+                    <div class="space-y-1">
+                        <label class="text-neutral-400 block">Rating</label>
+                        <input type="text" id="form-rating" placeholder="5.0" class="w-full bg-brand-black border border-brand-border rounded-xl p-3 text-white focus:outline-none focus:border-white">
+                    </div>
+                    <div class="space-y-1">
+                        <label class="text-neutral-400 block">Year</label>
+                        <input type="text" id="form-year" placeholder="2026" class="w-full bg-brand-black border border-brand-border rounded-xl p-3 text-white focus:outline-none focus:border-white">
+                    </div>
+                    <div class="space-y-1">
+                        <label class="text-neutral-400 block">Age Rating</label>
+                        <input type="text" id="form-age" placeholder="13+" class="w-full bg-brand-black border border-brand-border rounded-xl p-3 text-white focus:outline-none focus:border-white">
+                    </div>
+                </div>
+
+                <div class="space-y-1">
+                    <label class="text-neutral-400 block">Primary Genre *</label>
+                    <select id="form-genre" required class="w-full bg-brand-black border border-brand-border rounded-xl p-3 text-white focus:outline-none focus:border-white">
+                        <option value="Dark Fiction & Thriller">Dark Fiction & Thriller</option>
+                        <option value="Sci-Fi & Cyberpunk">Sci-Fi & Cyberpunk</option>
+                        <option value="Mystery & Noir">Mystery & Noir</option>
+                        <option value="Drama & History">Drama & History</option>
+                    </select>
+                </div>
+
+                <!-- Cover Image Selection (Upload OR URL) -->
+                <div class="p-4 bg-brand-black rounded-xl border border-brand-border space-y-3">
+                    <div class="flex items-center justify-between">
+                        <label class="text-neutral-200 font-bold block">1. Cover Image Asset</label>
+                        <span class="text-[10px] text-neutral-500">Auto-compressed for fast rendering</span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <span class="text-[10px] text-neutral-400 block mb-1">Option A: Direct File Upload</span>
+                            <input type="file" id="form-image-file" accept="image/*" onchange="handleImageFileUpload(event)" class="w-full text-xs text-neutral-400 file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-brand-surface file:text-white hover:file:bg-neutral-800 cursor-pointer">
+                        </div>
+                        <div>
+                            <span class="text-[10px] text-neutral-400 block mb-1">Option B: Cover Image URL</span>
+                            <input type="text" id="form-image-url" placeholder="https://images.unsplash.com/..." class="w-full bg-brand-card border border-brand-border rounded-xl p-2.5 text-white focus:outline-none">
+                        </div>
+                    </div>
+                    <div id="image-preview-container" class="hidden flex items-center gap-3 pt-2 border-t border-brand-border">
+                        <img id="image-preview" src="" alt="Preview" class="h-16 w-12 object-cover rounded border border-brand-border">
+                        <span class="text-[11px] text-white font-mono">Image attached & ready to publish.</span>
+                    </div>
+                </div>
+
+                <!-- PDF File Attachment Section -->
+                <div class="p-4 bg-brand-black rounded-xl border border-brand-border space-y-3">
+                    <div class="flex items-center justify-between">
+                        <label class="text-neutral-200 font-bold block">2. Book PDF File Asset</label>
+                        <span class="text-[10px] text-neutral-500">Supports direct upload or external links</span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <span class="text-[10px] text-neutral-400 block mb-1">Option A: Direct PDF Upload (.pdf)</span>
+                            <input type="file" id="form-pdf-file" accept="application/pdf" onchange="handlePdfFileUpload(event)" class="w-full text-xs text-neutral-400 file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-brand-surface file:text-white hover:file:bg-neutral-800 cursor-pointer">
+                        </div>
+                        <div>
+                            <span class="text-[10px] text-neutral-400 block mb-1">Option B: External Storage Link</span>
+                            <input type="text" id="form-pdf-url" placeholder="https://drive.google.com/file/..." class="w-full bg-brand-card border border-brand-border rounded-xl p-2.5 text-white focus:outline-none">
+                        </div>
+                    </div>
+                    <div id="pdf-preview-container" class="hidden flex items-center gap-2 pt-2 border-t border-brand-border text-[11px] font-mono">
+                        <i data-lucide="check-circle-2" class="w-4 h-4 text-white"></i>
+                        <span id="pdf-status-text" class="text-white">PDF asset loaded and attached.</span>
+                    </div>
+                </div>
+
+                <div class="space-y-1">
+                    <label class="text-neutral-400 block">Chapter Excerpt / Description *</label>
+                    <textarea id="form-excerpt" rows="3" required placeholder="The boundary between reality and memory begins to fracture..." class="w-full bg-brand-black border border-brand-border rounded-xl p-3 text-white focus:outline-none focus:border-white"></textarea>
+                </div>
+
+                <div class="pt-2 flex items-center gap-3">
+                    <button type="submit" class="flex-1 py-3.5 bg-white text-black font-mono font-bold text-xs uppercase tracking-wider rounded-xl hover:bg-neutral-200 transition-colors flex items-center justify-center gap-2 shadow-lg">
+                        <i data-lucide="cloud-upload" class="w-4 h-4"></i>
+                        <span>Save Volume to Database</span>
+                    </button>
+                    <button type="button" onclick="closeBookModal()" class="px-5 py-3.5 bg-brand-surface text-neutral-300 font-mono text-xs rounded-xl hover:bg-neutral-800 transition-colors border border-brand-border">
+                        Cancel
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Firebase SDK Imports & Application Script -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/13.1.0/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/13.1.0/firebase-auth.js";
+        import { getFirestore, collection, getDocs, setDoc, doc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/13.1.0/firebase-firestore.js";
+
+        // Firebase Configuration (Matching zonezero-7c1e6)
+        const firebaseConfig = {
+            apiKey: "AIzaSyC96m0eWBiGI7cRXNnq-UnoFbd3xD5xGRE",
+            authDomain: "zonezero-7c1e6.firebaseapp.com",
+            projectId: "zonezero-7c1e6",
+            storageBucket: "zonezero-7c1e6.firebasestorage.app",
+            messagingSenderId: "202728759829",
+            appId: "1:202728759829:web:bfc5c189a465467e36641c",
+            measurementId: "G-3EYXWLYVLL"
+        };
+
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'zonezero-7c1e6';
+
+        // Pre-loaded Publisher Catalog Fallback
+        const defaultBooksData = [
+            {
+                id: "blurred-book-1",
+                title: "BLURRED (BOOK 1)",
+                author: "By Lehlogonolo Seutane",
+                rating: "5.0",
+                year: "2026",
+                genres: ["Dark Fiction & Thriller"],
+                price: 0.00,
+                bgImage: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1600&q=80",
+                excerpt: "The boundary between reality and memory begins to fracture as shadow networks wake up. Book 1 of the official Zone Zero dark narrative series."
+            },
+            {
+                id: "exit-47",
+                title: "EXIT 47",
+                author: "By Lehlogonolo Seutane",
+                rating: "4.9",
+                year: "2026",
+                genres: ["Mystery & Noir"],
+                price: 149.00,
+                bgImage: "https://images.unsplash.com/photo-1515260268569-9271009adfdb?auto=format&fit=crop&w=1600&q=80",
+                excerpt: "An abandoned highway interchange holds the key to an unsolved disappearance from ten years ago."
+            },
+            {
+                id: "life-eater",
+                title: "LIFE EATER",
+                author: "By Lehlogonolo Seutane",
+                rating: "4.8",
+                year: "2026",
+                genres: ["Dark Fiction & Thriller"],
+                price: 0.00,
+                bgImage: "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=1600&q=80",
+                excerpt: "A psychological thriller probing deep into isolation, obsession, and the price of hidden secrets."
+            },
+            {
+                id: "blood",
+                title: "BLOOD",
+                author: "By Lehlogonolo Seutane",
+                rating: "4.7",
+                year: "2026",
+                genres: ["Dark Fiction & Thriller"],
+                price: 120.00,
+                bgImage: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1600&q=80",
+                excerpt: "Loyalty is tested when old debts resurface in the high-stakes underworld."
+            },
+            {
+                id: "tenzing",
+                title: "TENZING",
+                author: "By Marcus Vance",
+                rating: "4.9",
+                year: "2026",
+                genres: ["Sci-Fi & Cyberpunk"],
+                price: 189.00,
+                bgImage: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1600&q=80",
+                excerpt: "The wind screamed across the ridge at sixty miles per hour. Above lay the untamed summit."
+            }
+        ];
+
+        let db, auth;
+        window.adminBooks = defaultBooksData;
+        window.uploadedImageData = "";
+        window.uploadedPdfData = "";
+        window.activeBooksRef = null;
+
+        function getStoredBooks() {
+            try {
+                const stored = localStorage.getItem('zonezero_admin_books');
+                return stored ? JSON.parse(stored) : null;
+            } catch (e) {
+                return null;
+            }
+        }
+
+        function saveStoredBooks(books) {
+            try {
+                localStorage.setItem('zonezero_admin_books', JSON.stringify(books));
+            } catch (e) {
+                console.warn("LocalStorage save warning:", e);
+            }
+        }
+
+        async function initAdminFirestore() {
+            const localFallback = getStoredBooks() || defaultBooksData;
+            window.adminBooks = localFallback;
+            renderAdminTable(window.adminBooks);
+
+            try {
+                const app = initializeApp(firebaseConfig);
+                db = getFirestore(app);
+                auth = getAuth(app);
+
+                try {
+                    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                        await signInWithCustomToken(auth, __initial_auth_token);
+                    } else {
+                        await signInAnonymously(auth);
+                    }
+                } catch (authErr) {
+                    console.warn("Admin Auth bypassed:", authErr);
+                }
+
+                const topLevelRef = collection(db, 'books');
+                const artifactRef = collection(db, 'artifacts', appId, 'public', 'data', 'books');
+
+                let topSnap = await getDocs(topLevelRef).catch(() => null);
+                if (topSnap && !topSnap.empty) {
+                    window.activeBooksRef = topLevelRef;
+                } else {
+                    window.activeBooksRef = artifactRef;
+                }
+
+                onSnapshot(window.activeBooksRef, (snapshot) => {
+                    const books = [];
+                    snapshot.forEach(d => {
+                        books.push({ id: d.id, ...d.data() });
+                    });
+                    if (books.length > 0) {
+                        window.adminBooks = books;
+                        saveStoredBooks(books);
+                        renderAdminTable(books);
+                    }
+                });
+
+                updateCloudStatus(true);
+            } catch (err) {
+                console.warn("Admin Firestore Error:", err);
+                updateCloudStatus(false);
+            }
+        }
+
+        function updateCloudStatus(isOnline) {
+            const dot = document.getElementById('cloud-status-dot');
+            const txt = document.getElementById('cloud-status-text');
+            if (!dot || !txt) return;
+            if (isOnline) {
+                dot.className = 'w-2 h-2 rounded-full bg-white';
+                txt.textContent = 'Cloud Synced';
+            } else {
+                dot.className = 'w-2 h-2 rounded-full bg-neutral-600';
+                txt.textContent = 'Local Mode';
+            }
+        }
+
+        function renderAdminTable(books) {
+            const tbody = document.getElementById('admin-books-tbody');
+            const countEl = document.getElementById('books-count');
+            if (!tbody) return;
+
+            if (countEl) countEl.textContent = books.length;
+
+            if (books.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="7" class="p-8 text-center text-neutral-500">No books found in database. Click "Publish New Volume" to add one.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = books.map(book => {
+                const isFree = Number(book.price) === 0 || !book.price;
+                const priceFormatted = isFree ? 'FREE PDF' : `R${Number(book.price).toFixed(2)}`;
+                return `
+                <tr class="hover:bg-brand-surface/60 transition-colors">
+                    <td class="p-4">
+                        <img src="${book.bgImage || 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1600&q=80'}" class="w-10 h-14 object-cover rounded border border-brand-border grayscale" alt="Cover" />
+                    </td>
+                    <td class="p-4">
+                        <p class="font-bold text-white text-sm font-heading">${book.title}</p>
+                        <p class="text-neutral-400 text-[11px]">${book.author}</p>
+                    </td>
+                    <td class="p-4">
+                        <span class="px-2 py-0.5 bg-brand-surface border border-brand-border rounded text-[10px] text-neutral-300">
+                            ${book.genres ? (Array.isArray(book.genres) ? book.genres.join(', ') : book.genres) : 'Uncategorized'}
+                        </span>
+                    </td>
+                    <td class="p-4 font-bold text-white">${priceFormatted}</td>
+                    <td class="p-4 text-neutral-400">★ ${book.rating || '5.0'} (${book.year || '2026'})</td>
+                    <td class="p-4">
+                        ${book.pdfUrl ? `<a href="${book.pdfUrl}" target="_blank" class="text-white underline flex items-center gap-1"><i data-lucide="file-text" class="w-3.5 h-3.5"></i> PDF Link</a>` : `<span class="text-neutral-600">No PDF</span>`}
+                    </td>
+                    <td class="p-4 text-right space-x-2">
+                        <button onclick="editBook('${book.id}')" class="p-2 bg-brand-surface hover:bg-white hover:text-black rounded-lg transition-colors text-neutral-300 border border-brand-border" title="Edit Book">
+                            <i data-lucide="edit-3" class="w-3.5 h-3.5"></i>
+                        </button>
+                        <button onclick="deleteBook('${book.id}')" class="p-2 bg-brand-surface hover:bg-neutral-800 text-neutral-400 hover:text-white rounded-lg transition-colors border border-brand-border" title="Delete Book">
+                            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                        </button>
+                    </td>
+                </tr>
+            `}).join('');
+            lucide.createIcons();
+        }
+
+        // Auto-Compress Image using HTML5 Canvas to prevent Firestore document size limits
+        window.handleImageFileUpload = function(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    const MAX_WIDTH = 600;
+                    const scaleSize = MAX_WIDTH / img.width;
+                    canvas.width = MAX_WIDTH;
+                    canvas.height = img.height * scaleSize;
+
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+                    // Compress to JPEG format with 0.7 quality
+                    window.uploadedImageData = canvas.toDataURL('image/jpeg', 0.7);
+                    
+                    const previewImg = document.getElementById('image-preview');
+                    const container = document.getElementById('image-preview-container');
+                    if (previewImg && container) {
+                        previewImg.src = window.uploadedImageData;
+                        container.classList.remove('hidden');
+                    }
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        };
+
+        // Handle PDF File Upload with Size Check
+        window.handlePdfFileUpload = function(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            if (file.size > 750000) { // Limit inline base64 to ~750KB
+                alert("This PDF file is large (" + (file.size / 1024 / 1024).toFixed(2) + " MB). To prevent database document limits, please use Option B (External Link like Google Drive or GitHub raw link).");
+                event.target.value = "";
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                window.uploadedPdfData = e.target.result;
+                const container = document.getElementById('pdf-preview-container');
+                const text = document.getElementById('pdf-status-text');
+                if (container && text) {
+                    text.textContent = `PDF attached (${(file.size / 1024).toFixed(1)} KB)`;
+                    container.classList.remove('hidden');
+                }
+            };
+            reader.readAsDataURL(file);
+        };
+
+        window.saveBook = async function(event) {
+            event.preventDefault();
+
+            const existingId = document.getElementById('book-id').value;
+            const title = document.getElementById('form-title').value.trim();
+            const author = document.getElementById('form-author').value.trim();
+            const price = parseFloat(document.getElementById('form-price').value) || 0;
+            const rating = document.getElementById('form-rating').value || '5.0';
+            const year = document.getElementById('form-year').value || '2026';
+            const age = document.getElementById('form-age').value || '13+';
+            const genre = document.getElementById('form-genre').value;
+            const excerpt = document.getElementById('form-excerpt').value.trim();
+            const imageUrl = document.getElementById('form-image-url').value.trim();
+            const pdfUrl = document.getElementById('form-pdf-url').value.trim();
+
+            const bookId = existingId || title.toLowerCase().replace(/[^a-z0-9]/g, '-');
+
+            const bgImage = window.uploadedImageData || imageUrl || "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1600&q=80";
+            const finalPdfUrl = window.uploadedPdfData || pdfUrl || "";
+
+            const bookPayload = {
+                id: bookId,
+                title,
+                author,
+                price,
+                rating,
+                year,
+                age,
+                genres: [genre],
+                excerpt,
+                bgImage,
+                pdfUrl: finalPdfUrl,
+                updatedAt: new Date().toISOString()
+            };
+
+            const existingIdx = window.adminBooks.findIndex(b => b.id === bookId);
+            if (existingIdx >= 0) {
+                window.adminBooks[existingIdx] = bookPayload;
+            } else {
+                window.adminBooks.unshift(bookPayload);
+            }
+
+            saveStoredBooks(window.adminBooks);
+            renderAdminTable(window.adminBooks);
+
+            if (db) {
+                try {
+                    const targetRef = window.activeBooksRef || collection(db, 'books');
+                    await setDoc(doc(targetRef, bookId), bookPayload);
+                    showToast(`Book "${title}" synced to Cloud & Local Storage!`);
+                } catch (err) {
+                    console.warn("Cloud save warning, saved locally:", err);
+                    showToast(`Book "${title}" saved to local storage!`);
+                }
+            } else {
+                showToast(`Book "${title}" saved to local storage!`);
+            }
+
+            closeBookModal();
+        };
+
+        window.editBook = function(id) {
+            const book = window.adminBooks.find(b => b.id === id);
+            if (!book) return;
+
+            document.getElementById('book-id').value = book.id;
+            document.getElementById('form-title').value = book.title;
+            document.getElementById('form-author').value = book.author;
+            document.getElementById('form-price').value = book.price !== undefined ? book.price : 0;
+            document.getElementById('form-rating').value = book.rating || '5.0';
+            document.getElementById('form-year').value = book.year || '2026';
+            document.getElementById('form-age').value = book.age || '13+';
+            document.getElementById('form-genre').value = (book.genres && book.genres[0]) ? book.genres[0] : 'Dark Fiction & Thriller';
+            document.getElementById('form-excerpt').value = book.excerpt || '';
+            document.getElementById('form-image-url').value = (book.bgImage && !book.bgImage.startsWith('data:')) ? book.bgImage : '';
+            document.getElementById('form-pdf-url').value = (book.pdfUrl && !book.pdfUrl.startsWith('data:')) ? book.pdfUrl : '';
+
+            document.getElementById('modal-heading').textContent = "Edit Book Volume";
+            openBookModal();
+        };
+
+        window.deleteBook = async function(id) {
+            if (!confirm("Are you sure you want to delete this volume?")) return;
+
+            window.adminBooks = window.adminBooks.filter(b => b.id !== id);
+            saveStoredBooks(window.adminBooks);
+            renderAdminTable(window.adminBooks);
+
+            if (db) {
+                try {
+                    const targetRef = window.activeBooksRef || collection(db, 'books');
+                    await deleteDoc(doc(targetRef, id));
+                    showToast("Volume removed from cloud & local database.");
+                } catch (err) {
+                    showToast("Volume removed from local database.");
+                }
+            } else {
+                showToast("Volume removed from local database.");
+            }
+        };
+
+        window.filterAdminBooks = function(query) {
+            const q = query.toLowerCase().trim();
+            const filtered = window.adminBooks.filter(b => b.title.toLowerCase().includes(q) || b.author.toLowerCase().includes(q));
+            renderAdminTable(filtered);
+        };
+
+        window.openBookModal = function() {
+            const modal = document.getElementById('book-modal');
+            modal.classList.remove('opacity-0', 'invisible');
+            document.body.style.overflow = 'hidden';
+        };
+
+        window.closeBookModal = function() {
+            const modal = document.getElementById('book-modal');
+            modal.classList.add('opacity-0', 'invisible');
+            document.body.style.overflow = '';
+            document.getElementById('book-form').reset();
+            document.getElementById('book-id').value = '';
+            window.uploadedImageData = "";
+            window.uploadedPdfData = "";
+            document.getElementById('image-preview-container').classList.add('hidden');
+            document.getElementById('pdf-preview-container').classList.add('hidden');
+            document.getElementById('modal-heading').textContent = "Publish New Book Volume";
+        };
+
+        function showToast(message) {
+            const toast = document.getElementById('toast-container');
+            const msg = document.getElementById('toast-message');
+            if (!toast || !msg) return;
+            msg.textContent = message;
+            toast.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+            }, 3500);
+        }
+
+        lucide.createIcons();
+        initAdminFirestore();
+    </script>
+</body>
+</html>
